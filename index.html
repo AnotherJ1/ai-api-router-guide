@@ -1,0 +1,1645 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="对比 AgentRouter、AnyRouter、JustDoWork、TaBiAI 与 TrueSOTA，按 GPT、Claude、赠送额度和使用场景选择 AI API 中转站。">
+  <meta name="theme-color" content="#f7f1e8">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="AI API 路线选择手册">
+  <meta property="og:description" content="5 个 GPT 与 Claude API 中转站的清晰对比、注册链接和风险提示。">
+  <meta name="twitter:card" content="summary">
+  <title>AI API 路线选择手册 | GPT 与 Claude 中转站对比</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f7f1e8;
+      --paper-deep: #eee5d8;
+      --surface: #fffdfa;
+      --ink: #0b2035;
+      --muted: #52677a;
+      --line: #cbd6df;
+      --blue: #087fb9;
+      --blue-dark: #075985;
+      --blue-pale: #e5f5fb;
+      --orange: #b9470b;
+      --orange-dark: #8f2f00;
+      --green: #187345;
+      --green-pale: #e9f7ef;
+      --amber-pale: #fff4d6;
+      --shadow: 0 18px 50px rgba(11, 32, 53, 0.10);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 30px;
+      --content: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 104px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 14% 8%, rgba(8, 127, 185, 0.12), transparent 26rem),
+        radial-gradient(circle at 88% 32%, rgba(232, 93, 15, 0.09), transparent 24rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid #0b76a8;
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-160%);
+      transition: transform 180ms ease-out;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--content));
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 50;
+      top: 0;
+      padding: 14px 0 0;
+      pointer-events: none;
+    }
+
+    .nav-shell {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 10px 12px 10px 18px;
+      border: 1px solid rgba(203, 214, 223, 0.92);
+      border-radius: 18px;
+      background: rgba(255, 253, 250, 0.92);
+      box-shadow: 0 10px 30px rgba(11, 32, 53, 0.08);
+      backdrop-filter: blur(14px);
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-height: 44px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 14px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: color 180ms ease-out, background-color 180ms ease-out;
+    }
+
+    .nav-link:hover {
+      background: var(--blue-pale);
+      color: var(--blue-dark);
+    }
+
+    .nav-cta {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      border-radius: 11px;
+      background: var(--orange);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(105, 31, 0, 0.28);
+      transition: background-color 180ms ease-out, box-shadow 180ms ease-out;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange-dark);
+      box-shadow: inset 0 -3px 0 rgba(71, 19, 0, 0.38), 0 8px 22px rgba(184, 62, 0, 0.22);
+    }
+
+    .hero {
+      padding: 92px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(350px, 0.88fr);
+      align-items: center;
+      gap: clamp(44px, 7vw, 90px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 7px 11px;
+      border: 1px solid #a8cedf;
+      border-radius: 999px;
+      background: rgba(229, 245, 251, 0.74);
+      color: var(--blue-dark);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(24, 115, 69, 0.12);
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, "Microsoft YaHei", monospace;
+      line-height: 1.18;
+      letter-spacing: -0.045em;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 24px;
+      font-size: clamp(2.65rem, 6vw, 5.75rem);
+    }
+
+    h1 .accent {
+      display: block;
+      color: var(--blue-dark);
+    }
+
+    .hero-lede {
+      max-width: 680px;
+      margin: 0 0 30px;
+      color: #3d5369;
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .button {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out, color 180ms ease-out;
+    }
+
+    .button svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+    }
+
+    .button-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: inset 0 -3px 0 rgba(105, 31, 0, 0.28), 0 10px 22px rgba(232, 93, 15, 0.18);
+    }
+
+    .button-primary:hover {
+      background: var(--orange-dark);
+    }
+
+    .button-secondary {
+      border-color: #aebdca;
+      background: rgba(255, 253, 250, 0.7);
+      color: var(--ink);
+    }
+
+    .button-secondary:hover {
+      border-color: var(--blue);
+      background: var(--blue-pale);
+      color: var(--blue-dark);
+    }
+
+    .disclosure {
+      max-width: 720px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
+    .disclosure svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+      color: var(--blue-dark);
+    }
+
+    .route-panel {
+      position: relative;
+      padding: 18px;
+      border: 1px solid #1d405f;
+      border-radius: var(--radius-lg);
+      background: #0b2035;
+      color: #d9e9f2;
+      box-shadow: 18px 22px 0 rgba(8, 127, 185, 0.12), var(--shadow);
+      animation: panel-in 600ms ease-out both;
+    }
+
+    .route-panel::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 8px 10px 16px;
+      border-bottom: 1px solid rgba(203, 214, 223, 0.18);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .panel-lights {
+      display: flex;
+      gap: 6px;
+    }
+
+    .panel-lights span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4b6477;
+    }
+
+    .panel-lights span:nth-child(1) { background: #f97316; }
+    .panel-lights span:nth-child(2) { background: #f7c948; }
+    .panel-lights span:nth-child(3) { background: #32b56b; }
+
+    .route-list {
+      position: relative;
+      display: grid;
+      gap: 10px;
+      padding: 18px 8px 8px;
+    }
+
+    .route-row {
+      min-height: 64px;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(203, 214, 223, 0.13);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .route-code {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #8ed9f7;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .route-name {
+      margin: 0;
+      color: #f4fbff;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .route-model {
+      margin: 3px 0 0;
+      color: #9eb5c7;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .route-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #a9e6c3;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .route-status::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #32b56b;
+    }
+
+    .fact-strip {
+      padding: 10px 0 72px;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 250, 0.78);
+    }
+
+    .fact {
+      padding: 20px 24px;
+      border-right: 1px solid var(--line);
+    }
+
+    .fact:last-child {
+      border-right: 0;
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .section {
+      padding: 86px 0;
+    }
+
+    .section-blue {
+      border-block: 1px solid #c3dae5;
+      background: rgba(229, 245, 251, 0.6);
+    }
+
+    .section-dark {
+      background: var(--ink);
+      color: #d7e4ec;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(300px, 0.42fr);
+      justify-content: space-between;
+      align-items: end;
+      gap: 42px;
+      margin-bottom: 38px;
+    }
+
+    .kicker {
+      margin: 0 0 12px;
+      color: var(--blue-dark);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      max-width: 760px;
+      margin-bottom: 0;
+      font-size: clamp(2rem, 4.3vw, 3.65rem);
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 24px;
+    }
+
+    .filter-button {
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid #afbdc9;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 800;
+      cursor: pointer;
+      transition: color 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+    }
+
+    .filter-button:hover,
+    .filter-button[aria-pressed="true"] {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .router-card {
+      grid-column: span 2;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 8px 28px rgba(11, 32, 53, 0.055);
+      transition: border-color 200ms ease-out, box-shadow 200ms ease-out;
+    }
+
+    .router-card:nth-child(4),
+    .router-card:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    .router-card:hover {
+      border-color: #80b4ca;
+      box-shadow: 0 16px 36px rgba(11, 32, 53, 0.10);
+    }
+
+    .router-card[hidden] {
+      display: none;
+    }
+
+    .router-card.featured {
+      border-color: #4da5ca;
+      box-shadow: inset 0 4px 0 var(--blue), 0 12px 32px rgba(7, 89, 133, 0.10);
+    }
+
+    .card-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-code {
+      min-width: 46px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0 10px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+    }
+
+    .card-label {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--blue-pale);
+      color: var(--blue-dark);
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .router-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.42rem;
+      letter-spacing: -0.03em;
+    }
+
+    .card-summary {
+      min-height: 54px;
+      margin: 0 0 17px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+
+    .bonus {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin: 0 0 17px;
+      color: var(--green);
+    }
+
+    .bonus strong {
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 1.35rem;
+      line-height: 1.2;
+    }
+
+    .bonus span {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .model-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 18px;
+    }
+
+    .model-chip {
+      padding: 5px 8px;
+      border: 1px solid #d5dde3;
+      border-radius: 8px;
+      background: #f5f8fa;
+      color: #334b60;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 10px;
+      margin: 0 0 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 9px;
+      color: #3d5369;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .feature-list svg {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      color: var(--green);
+    }
+
+    .card-note {
+      margin: auto 0 18px;
+      padding: 11px 12px;
+      border-left: 3px solid #e3b446;
+      border-radius: 0 8px 8px 0;
+      background: var(--amber-pale);
+      color: #61470d;
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    .card-button {
+      width: 100%;
+    }
+
+    .comparison-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgba(11, 32, 53, 0.06);
+    }
+
+    .comparison-table {
+      width: 100%;
+      min-width: 830px;
+      border-collapse: collapse;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 17px 20px;
+      border-bottom: 1px solid #dce3e8;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .comparison-table th {
+      background: #eff6f9;
+      color: var(--ink);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.025em;
+    }
+
+    .comparison-table td {
+      color: #3d5369;
+      font-size: 0.9rem;
+    }
+
+    .comparison-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .comparison-table a {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      color: var(--blue-dark);
+      font-weight: 900;
+      text-underline-offset: 3px;
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .value-card {
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 250, 0.78);
+    }
+
+    .icon-box {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      background: var(--blue-pale);
+      color: var(--blue-dark);
+    }
+
+    .icon-box svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .value-card h3 {
+      margin-bottom: 9px;
+      font-size: 1.05rem;
+      letter-spacing: -0.025em;
+    }
+
+    .value-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 0.76fr 1.24fr;
+      gap: clamp(34px, 7vw, 90px);
+      align-items: start;
+    }
+
+    .section-dark h2,
+    .section-dark h3 {
+      color: #fff;
+    }
+
+    .section-dark .kicker {
+      color: #8ed9f7;
+    }
+
+    .section-dark .section-intro {
+      color: #aec0cc;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 16px;
+      padding: 18px;
+      border: 1px solid rgba(203, 214, 223, 0.15);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .step-number {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #163d5c;
+      color: #8ed9f7;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 2px 0 6px;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .step p {
+      margin: 0;
+      color: #aec0cc;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .code-panel {
+      overflow: hidden;
+      border: 1px solid rgba(203, 214, 223, 0.18);
+      border-radius: var(--radius-md);
+      background: #071827;
+      box-shadow: 18px 18px 0 rgba(56, 189, 248, 0.08);
+    }
+
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 17px;
+      border-bottom: 1px solid rgba(203, 214, 223, 0.14);
+      color: #8fa9ba;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.74rem;
+    }
+
+    pre {
+      margin: 0;
+      padding: 22px;
+      overflow-x: auto;
+      color: #d6e8f2;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.82rem;
+      line-height: 1.75;
+      tab-size: 2;
+    }
+
+    .code-key { color: #8ed9f7; }
+    .code-string { color: #a9e6c3; }
+    .code-comment { color: #758d9d; }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: clamp(34px, 7vw, 86px);
+      align-items: start;
+    }
+
+    .risk-callout {
+      position: sticky;
+      top: 106px;
+      padding: 26px;
+      border: 1px solid #e0b25a;
+      border-radius: var(--radius-md);
+      background: #fff8e8;
+    }
+
+    .risk-callout svg {
+      width: 30px;
+      height: 30px;
+      margin-bottom: 15px;
+      color: #9a5b00;
+    }
+
+    .risk-callout h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .risk-callout p {
+      margin: 0;
+      color: #684d1c;
+      font-size: 0.9rem;
+    }
+
+    .risk-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: risk;
+    }
+
+    .risk-list li {
+      counter-increment: risk;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 15px;
+      align-items: start;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+      color: #3d5369;
+    }
+
+    .risk-list li::before {
+      content: counter(risk, decimal-leading-zero);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 900;
+    }
+
+    .risk-list strong {
+      color: var(--ink);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    details {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface);
+    }
+
+    summary {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 18px;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      background: var(--blue-pale);
+      color: var(--blue-dark);
+      font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      font-size: 1.15rem;
+    }
+
+    details[open] summary::after {
+      content: "-";
+    }
+
+    .answer {
+      padding: 0 18px 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .answer p {
+      margin: 0;
+    }
+
+    .final-cta {
+      padding: 40px 0 88px;
+    }
+
+    .cta-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 32px;
+      padding: clamp(28px, 6vw, 56px);
+      border-radius: var(--radius-lg);
+      background: var(--blue-dark);
+      color: #ddecf3;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-panel h2 {
+      margin-bottom: 12px;
+      color: #fff;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .cta-panel p {
+      max-width: 720px;
+      margin: 0;
+      color: #c6dce7;
+    }
+
+    .site-footer {
+      padding: 24px 0 42px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-row p {
+      margin: 0;
+    }
+
+    @keyframes panel-in {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .guide-grid,
+      .risk-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 52px;
+      }
+
+      .route-panel {
+        max-width: 680px;
+      }
+
+      .section-head {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .router-card,
+      .router-card:nth-child(4),
+      .router-card:nth-child(5) {
+        grid-column: span 3;
+      }
+
+      .value-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .risk-callout {
+        position: static;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding-top: 8px;
+      }
+
+      .nav-shell {
+        min-height: 60px;
+        padding: 7px 8px 7px 14px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand-mark {
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-cta {
+        padding-inline: 14px;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding: 62px 0 36px;
+      }
+
+      h1 {
+        font-size: clamp(2.45rem, 14vw, 4.2rem);
+      }
+
+      .fact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .fact:last-child {
+        border-bottom: 0;
+      }
+
+      .section {
+        padding: 68px 0;
+      }
+
+      .router-card,
+      .router-card:nth-child(4),
+      .router-card:nth-child(5) {
+        grid-column: 1 / -1;
+      }
+
+      .value-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-row {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: min(calc(100% - 22px), var(--content));
+      }
+
+      .brand span:last-child {
+        font-size: 0.88rem;
+      }
+
+      .hero-actions,
+      .button {
+        width: 100%;
+      }
+
+      .route-panel {
+        padding: 12px;
+        border-radius: 22px;
+        box-shadow: 9px 11px 0 rgba(8, 127, 185, 0.12), var(--shadow);
+      }
+
+      .route-row {
+        grid-template-columns: 38px 1fr;
+      }
+
+      .route-code {
+        width: 38px;
+        height: 38px;
+      }
+
+      .route-status {
+        grid-column: 2;
+      }
+
+      .router-card {
+        padding: 20px;
+      }
+
+      .step {
+        grid-template-columns: 40px 1fr;
+        padding: 15px;
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+      }
+
+      pre {
+        padding: 17px;
+        font-size: 0.74rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#top" title="返回页面顶部">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>ROUTE/AI</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a class="nav-link" href="#routes">路线对比</a>
+        <a class="nav-link" href="#guide">接入方法</a>
+        <a class="nav-link" href="#risks">使用底线</a>
+        <a class="nav-link" href="#faq">常见问题</a>
+      </nav>
+      <a class="nav-cta" href="#routes">开始选择</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>2026 API Route Field Guide</p>
+          <h1>别只看赠送额度，<span class="accent">先选对模型路线。</span></h1>
+          <p class="hero-lede">5 个 GPT 与 Claude API 中转站，一页看懂模型覆盖、新人权益、接入特点和使用风险。适合 Claude Code、Codex、SDK 测试与备用线路。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#routes">
+              查看 5 条路线
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="button button-secondary" href="#risks">先看风险说明</a>
+          </div>
+          <p class="disclosure">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
+            <span>页面包含推广注册链接。你通过链接注册不会增加成本，发布者可能获得邀请奖励。额度、价格、模型与可用性以各平台实时页面为准。</span>
+          </p>
+        </div>
+
+        <aside class="route-panel" aria-label="模型路线概览">
+          <div class="panel-head">
+            <span>route-selector.conf</span>
+            <span class="panel-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+          </div>
+          <div class="route-list">
+            <div class="route-row">
+              <span class="route-code">GPT</span>
+              <div><p class="route-name">GPT 主路线</p><p class="route-model">AnyRouter / TrueSOTA</p></div>
+              <span class="route-status">2 OPTIONS</span>
+            </div>
+            <div class="route-row">
+              <span class="route-code">CLD</span>
+              <div><p class="route-name">Claude 主路线</p><p class="route-model">JustDoWork / TaBiAI</p></div>
+              <span class="route-status">2 OPTIONS</span>
+            </div>
+            <div class="route-row">
+              <span class="route-code">MIX</span>
+              <div><p class="route-name">混合模型路线</p><p class="route-model">AgentRouter / AnyRouter</p></div>
+              <span class="route-status">READY</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="fact-strip" aria-label="内容概览">
+      <div class="container fact-grid">
+        <div class="fact"><strong>5 个平台</strong><span>按模型与场景整理</span></div>
+        <div class="fact"><strong>GPT + Claude</strong><span>混合、单模型与备用路线</span></div>
+        <div class="fact"><strong>更新于 2026-08-23</strong><span>活动权益以实时页面为准</span></div>
+      </div>
+    </section>
+
+    <section class="section section-blue" id="routes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Route Matrix / 路线矩阵</p>
+            <h2 class="section-title">按你的模型需求选，不必全部注册</h2>
+          </div>
+          <p class="section-intro">建议选择一个主线路和一个不同运营方的备用线路。先用短请求检查协议、模型名、延迟和错误率，再投入长任务。</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="按模型筛选平台">
+          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">全部路线</button>
+          <button class="filter-button" type="button" data-filter="gpt" aria-pressed="false">GPT</button>
+          <button class="filter-button" type="button" data-filter="claude" aria-pressed="false">Claude</button>
+          <button class="filter-button" type="button" data-filter="mixed" aria-pressed="false">混合模型</button>
+        </div>
+        <p class="sr-only" id="filter-status" aria-live="polite"></p>
+
+        <div class="card-grid">
+          <article class="router-card" data-tags="gpt claude mixed">
+            <div class="card-topline"><span class="card-code">AR</span><span class="card-label">开发工具</span></div>
+            <h3>AgentRouter</h3>
+            <p class="card-summary">GPT 与 Claude 混合路线，公开说明支持多类 AI 编程客户端。</p>
+            <p class="bonus"><strong>注册赠送 + 签到</strong><span>实际到账为准</span></p>
+            <div class="model-list" aria-label="支持模型">
+              <span class="model-chip">gpt-5.6-sol</span>
+              <span class="model-chip">opus-4-8</span>
+              <span class="model-chip">opus-5</span>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>适合 Claude Code、Codex 等开发工具</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>GPT 与 Claude 使用不同地址和协议</span></li>
+            </ul>
+            <p class="card-note">公益开发者服务，官方提示不以稳定商用为目标。部分客户端需手动填写模型名。</p>
+            <a class="button button-primary card-button" href="https://agentrouter.org/register?aff=2jqH" target="_blank" rel="sponsored noopener noreferrer">注册 AgentRouter</a>
+          </article>
+
+          <article class="router-card featured" data-tags="gpt claude mixed">
+            <div class="card-topline"><span class="card-code">ANY</span><span class="card-label">混合起步</span></div>
+            <h3>AnyRouter</h3>
+            <p class="card-summary">运行时间较长，覆盖 GPT 与 Claude，并提供网络优化入口和使用指南。</p>
+            <p class="bonus"><strong>每日签到</strong><span>金额随公告调整</span></p>
+            <div class="model-list" aria-label="支持模型">
+              <span class="model-chip">gpt-5.6-sol</span>
+              <span class="model-chip">opus-4-8</span>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>提供主站与大陆网络优化后端入口</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>控制台包含常见错误与接入说明</span></li>
+            </ul>
+            <p class="card-note">官方明确提示高峰期可能超过承载能力。新用户可用的登录方式也可能调整。</p>
+            <a class="button button-primary card-button" href="https://anyrouter.top/register?aff=1fVu" target="_blank" rel="sponsored noopener noreferrer">注册 AnyRouter</a>
+          </article>
+
+          <article class="router-card" data-tags="claude">
+            <div class="card-topline"><span class="card-code">JDW</span><span class="card-label">Claude 主线</span></div>
+            <h3>JustDoWork</h3>
+            <p class="card-summary">聚焦 Claude Opus，模型广场可查看价格、延迟、吞吐与 thinking 版本。</p>
+            <p class="bonus"><strong>$90 常见活动</strong><span>实际到账为准</span></p>
+            <div class="model-list" aria-label="支持模型">
+              <span class="model-chip">opus-4-8</span>
+              <span class="model-chip">opus-5</span>
+              <span class="model-chip">thinking</span>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>模型价格与调用指标展示较清楚</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>提供余额、API Key 与使用日志</span></li>
+            </ul>
+            <p class="card-note">模型、倍率和活动可能动态调整，创建 Key 前先查看模型广场。</p>
+            <a class="button button-primary card-button" href="https://api.justwoker.icu/sign-up?aff=7EIc" target="_blank" rel="sponsored noopener noreferrer">注册 JustDoWork</a>
+          </article>
+
+          <article class="router-card" data-tags="claude">
+            <div class="card-topline"><span class="card-code">TAI</span><span class="card-label">Claude 备线</span></div>
+            <h3>TaBiAI</h3>
+            <p class="card-summary">适合补充第二条 Claude 路线，将主任务与测试任务分散到不同平台。</p>
+            <p class="bonus"><strong>$50 常见活动</strong><span>实际到账为准</span></p>
+            <div class="model-list" aria-label="支持模型">
+              <span class="model-chip">opus-4-8</span>
+              <span class="model-chip">opus-5</span>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>提供 API Key、钱包和使用日志</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>适合作为 Claude 的补充备用线路</span></li>
+            </ul>
+            <p class="card-note">注册后先检查当日模型广场、实时价格和可用状态，再开始长任务。</p>
+            <a class="button button-primary card-button" href="https://tabitoken.com/sign-up?aff=M5Ap" target="_blank" rel="sponsored noopener noreferrer">注册 TaBiAI</a>
+          </article>
+
+          <article class="router-card" data-tags="gpt">
+            <div class="card-topline"><span class="card-code">SOTA</span><span class="card-label">GPT 按量</span></div>
+            <h3>TrueSOTA</h3>
+            <p class="card-summary">主打 GPT 路线，提供 OpenAI SDK 示例、按量计费说明与渠道状态。</p>
+            <p class="bonus"><strong>$20 注册额度</strong><span>页面实时为准</span></p>
+            <div class="model-list" aria-label="支持模型">
+              <span class="model-chip">gpt-5.6-sol</span>
+              <span class="model-chip">OpenAI SDK</span>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>兼容 OpenAI SDK，只需按文档更换地址</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>提供使用明细、模型检测和渠道状态</span></li>
+            </ul>
+            <p class="card-note">站点有明确服务地区限制。仅在符合其条款、地区要求和当地法律时使用。</p>
+            <a class="button button-primary card-button" href="https://true-sota.com/register?aff=C4V5TYNX6TMH" target="_blank" rel="sponsored noopener noreferrer">注册 TrueSOTA</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="comparison-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Quick Compare / 快速对比</p>
+            <h2 class="section-title" id="comparison-title">五个平台，一张表看清定位</h2>
+          </div>
+          <p class="section-intro">表格是选择入口，不是服务质量排名。赠送额度不能代表长期成本或稳定性。</p>
+        </div>
+        <div class="comparison-wrap" tabindex="0" aria-label="平台对比表，可横向滚动">
+          <table class="comparison-table">
+            <thead>
+              <tr><th>平台</th><th>模型侧重</th><th>活动快照</th><th>更适合</th><th>关键提醒</th><th>入口</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>AgentRouter</strong></td><td>GPT + Claude</td><td>注册赠送、每日签到</td><td>AI 编程客户端</td><td>公益开发用途，手动模型名</td><td><a href="https://agentrouter.org/register?aff=2jqH" target="_blank" rel="sponsored noopener noreferrer">注册链接</a></td></tr>
+              <tr><td><strong>AnyRouter</strong></td><td>GPT + Claude</td><td>每日签到</td><td>混合模型、备用入口</td><td>高峰期可能失败</td><td><a href="https://anyrouter.top/register?aff=1fVu" target="_blank" rel="sponsored noopener noreferrer">注册链接</a></td></tr>
+              <tr><td><strong>JustDoWork</strong></td><td>Claude</td><td>$90 常见活动</td><td>Opus 与 thinking</td><td>先看实时价格</td><td><a href="https://api.justwoker.icu/sign-up?aff=7EIc" target="_blank" rel="sponsored noopener noreferrer">注册链接</a></td></tr>
+              <tr><td><strong>TaBiAI</strong></td><td>Claude</td><td>$50 常见活动</td><td>Claude 备用线路</td><td>先查当日模型状态</td><td><a href="https://tabitoken.com/sign-up?aff=M5Ap" target="_blank" rel="sponsored noopener noreferrer">注册链接</a></td></tr>
+              <tr><td><strong>TrueSOTA</strong></td><td>GPT</td><td>$20 注册额度</td><td>OpenAI SDK、按量</td><td>严格遵守地区限制</td><td><a href="https://true-sota.com/register?aff=C4V5TYNX6TMH" target="_blank" rel="sponsored noopener noreferrer">注册链接</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-blue" aria-labelledby="value-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Why Routers / 使用价值</p>
+            <h2 class="section-title" id="value-title">中转站的价值，不只是免费额度</h2>
+          </div>
+          <p class="section-intro">把它当成低成本验证和线路补充工具，而不是无限稳定、永久免费的模型官方替代品。</p>
+        </div>
+        <div class="value-grid">
+          <article class="value-card">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+            <h3>降低接入试错成本</h3>
+            <p>先用新人或签到额度验证 SDK、模型名和提示词，再决定是否长期使用。</p>
+          </article>
+          <article class="value-card">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1" fill="currentColor"/><circle cx="16" cy="12" r="1" fill="currentColor"/><circle cx="11" cy="18" r="1" fill="currentColor"/></svg></span>
+            <h3>集中查看用量</h3>
+            <p>多数控制台提供余额、Token、请求次数和日志，便于排查异常消耗。</p>
+          </article>
+          <article class="value-card">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7h10v10M17 7 7 17"/><path d="M17 17H7V7"/></svg></span>
+            <h3>切换模型与协议</h3>
+            <p>按任务选择 GPT、Claude、thinking 或不同接口协议，不必为每次测试重写应用。</p>
+          </article>
+          <article class="value-card">
+            <span class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 7v5c0 5 3.4 8.7 8 10 4.6-1.3 8-5 8-10V7l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <h3>补充备用线路</h3>
+            <p>不同运营方各准备一条路线，上游或网络波动时更容易完成临时切换。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="guide">
+      <div class="container guide-grid">
+        <div>
+          <p class="kicker">Connection Guide / 接入方法</p>
+          <h2 class="section-title">注册之后，先完成一次最小测试</h2>
+          <p class="section-intro">不要一上来就运行大仓库分析或长上下文任务。先确认协议、Base URL 和模型名完全匹配。</p>
+          <div class="steps" style="margin-top: 28px">
+            <article class="step"><span class="step-number">01</span><div><h3>确认协议</h3><p>区分 OpenAI Chat Completions、Responses 与 Anthropic Messages。</p></div></article>
+            <article class="step"><span class="step-number">02</span><div><h3>创建独立 Key</h3><p>不同设备或项目使用不同 Key，设置额度和速率限制。</p></div></article>
+            <article class="step"><span class="step-number">03</span><div><h3>发送短请求</h3><p>只要求返回“连接成功”，检查响应、日志、计费与模型名称。</p></div></article>
+          </div>
+        </div>
+
+        <div class="code-panel" aria-label="OpenAI SDK 接入示例">
+          <div class="code-head"><span>minimal_test.py</span><span>OpenAI-compatible</span></div>
+          <pre><code><span class="code-key">from</span> openai <span class="code-key">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="code-string">"https://站点地址/v1"</span>,
+    api_key=<span class="code-string">"你的 API Key"</span>,
+)
+
+response = client.chat.completions.create(
+    model=<span class="code-string">"控制台显示的模型名"</span>,
+    messages=[{
+        <span class="code-string">"role"</span>: <span class="code-string">"user"</span>,
+        <span class="code-string">"content"</span>: <span class="code-string">"请只回复：连接成功"</span>
+    }],
+)
+
+print(response.choices[0].message.content)
+
+<span class="code-comment"># 如果平台要求 Responses 或 Anthropic Messages，</span>
+<span class="code-comment"># 请改用对应 SDK 与官方文档示例。</span></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="risks">
+      <div class="container risk-grid">
+        <aside class="risk-callout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2.7 19a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L12 3Z"/><path d="M12 9v5M12 18h.01"/></svg>
+          <h3>第三方中转不等于官方 API</h3>
+          <p>站点可能接触请求内容，也可能受上游、域名、运营策略和承载能力影响。敏感数据和关键生产业务应使用更合适的服务方案。</p>
+        </aside>
+        <div>
+          <p class="kicker">Safety Baseline / 使用底线</p>
+          <h2 class="section-title">先守住这 7 条，再谈省多少钱</h2>
+          <ol class="risk-list">
+            <li><span><strong>额度会变化。</strong>新人奖励、签到金额和邀请奖励都不是永久承诺。</span></li>
+            <li><span><strong>不要提交敏感信息。</strong>密码、私钥、客户资料和未公开源码不应进入不受信任的第三方链路。</span></li>
+            <li><span><strong>不要批量注册或刷量。</strong>平台通常禁止自动化签到、额度转售和多账号套利。</span></li>
+            <li><span><strong>不要囤大额余额。</strong>第三方站点存在运营和上游风险，按需使用更稳妥。</span></li>
+            <li><span><strong>先验证真实能力。</strong>测试流式输出、工具调用、长文本、错误率和首字延迟，而不只是看余额。</span></li>
+            <li><span><strong>设置成本边界。</strong>为 Key 设置额度、超时、重试上限，并定期检查使用日志。</span></li>
+            <li><span><strong>准备不同运营方的备用线路。</strong>同一平台的多个 Key 不是真正的容灾。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-blue" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">FAQ / 常见问题</p>
+            <h2 class="section-title">注册前最常问的几个问题</h2>
+          </div>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>这些平台哪个最便宜、最好用？</summary>
+            <div class="answer"><p>没有固定答案。赠送额度适合测试，但长期成本要结合模型倍率、失败率、延迟和任务完成率。GPT 为主可先看 AnyRouter；Claude 为主可先看 JustDoWork，再准备不同运营方的备用线路。</p></div>
+          </details>
+          <details>
+            <summary>为什么客户端获取不到模型列表？</summary>
+            <div class="answer"><p>部分平台没有开放自动模型发现，或者客户端使用的协议不同。先确认 Base URL 与协议，再手动填写控制台显示的完整模型名。</p></div>
+          </details>
+          <details>
+            <summary>注册送的美元额度可以提现吗？</summary>
+            <div class="answer"><p>通常是站内 API 调用额度，不是现金，也不可提现或转售。具体规则以各平台钱包和活动说明为准。</p></div>
+          </details>
+          <details>
+            <summary>可以直接用于公司生产环境吗？</summary>
+            <div class="answer"><p>不建议仅凭赠送额度就用于关键生产业务。至少评估隐私、服务条款、稳定性、监控、SLA、账单和备用供应商。</p></div>
+          </details>
+          <details>
+            <summary>页面中的链接是推广链接吗？</summary>
+            <div class="answer"><p>是。通过这些链接注册，发布者可能获得邀请奖励，你的注册成本不会因此增加。所有活动权益均以平台实时页面和实际到账为准。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container cta-panel">
+        <div>
+          <h2>选一个主路线，再选一个备用路线</h2>
+          <p>不要为了赠送额度全部注册。先按 GPT、Claude 或混合模型筛选，再用无敏感信息的短请求完成接入验证。</p>
+        </div>
+        <a class="button button-primary" href="#routes">返回路线矩阵</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <p>独立整理，不代表任何平台官方。活动与服务状态以平台实时信息为准。</p>
+      <p>最后更新：2026-08-23</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+      const cards = Array.from(document.querySelectorAll('.router-card[data-tags]'));
+      const status = document.getElementById('filter-status');
+
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const filter = button.dataset.filter;
+          let visibleCount = 0;
+
+          buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+          cards.forEach((card) => {
+            const visible = filter === 'all' || card.dataset.tags.split(' ').includes(filter);
+            card.hidden = !visible;
+            if (visible) visibleCount += 1;
+          });
+
+          status.textContent = `已显示 ${visibleCount} 个平台`;
+        });
+      });
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "AI API 中转站对比",
+    "dateModified": "2026-08-23",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "AgentRouter", "url": "https://agentrouter.org/register?aff=2jqH"},
+      {"@type": "ListItem", "position": 2, "name": "AnyRouter", "url": "https://anyrouter.top/register?aff=1fVu"},
+      {"@type": "ListItem", "position": 3, "name": "JustDoWork", "url": "https://api.justwoker.icu/sign-up?aff=7EIc"},
+      {"@type": "ListItem", "position": 4, "name": "TaBiAI", "url": "https://tabitoken.com/sign-up?aff=M5Ap"},
+      {"@type": "ListItem", "position": 5, "name": "TrueSOTA", "url": "https://true-sota.com/register?aff=C4V5TYNX6TMH"}
+    ]
+  }
+  </script>
+</body>
+</html>
